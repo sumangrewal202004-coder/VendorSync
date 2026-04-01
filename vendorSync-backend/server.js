@@ -22,7 +22,10 @@ const app = express();
 app.use(express.json());
 
 app.use(cors({
-  origin: 'http://localhost:5173', // Vite runs on 5173 not 3000!
+  origin: [
+    'http://localhost:5173',
+    'https://vendorsync.vercel.app'  // ← your vercel URL (update after deploy)
+  ],
   credentials: true
 }));
 
